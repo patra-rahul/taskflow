@@ -20,3 +20,23 @@ model User{
   password String
   created_at DateTime @default(now())
 }
+
+model Session{
+  id Int @id @default(autoincrement())
+  userId Int
+  refreshTokenHash String
+  ip String
+  userAgent String
+}
+
+enum TaskStatus{
+  TODO
+  IN_PROGRESS
+  DONE
+}
+model Todo{
+  id Int @id @default(autoincrement())
+  title String
+  description String
+  status TaskStatus @default(TODO)
+}
