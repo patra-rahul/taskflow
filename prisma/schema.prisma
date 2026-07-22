@@ -11,32 +11,36 @@ datasource db {
   provider = "postgresql"
 }
 
-model User{
-  id Int @id @default(autoincrement())
-  username String @unique
+model User {
+  id         Int      @id @default(autoincrement())
+  username   String   @unique
   first_name String?
-  last_name String?
-  email String @unique
-  password String
+  last_name  String?
+  email      String   @unique
+  password   String
   created_at DateTime @default(now())
 }
 
-model Session{
-  id Int @id @default(autoincrement())
-  userId Int
+model Session {
+  id               Int     @id @default(autoincrement())
+  userId           Int
   refreshTokenHash String
-  ip String
-  userAgent String
+  ip               String
+  userAgent        String
+  revoked          Boolean @default(false)
 }
 
-enum TaskStatus{
+enum TaskStatus {
   TODO
   IN_PROGRESS
   DONE
 }
-model Todo{
-  id Int @id @default(autoincrement())
-  title String
+
+model Todo {
+  id          Int        @id @default(autoincrement())
+  userId      Int?       @db.Integer
+  title       String
   description String
-  status TaskStatus @default(TODO)
+  status      TaskStatus @default(TODO)
+  created_at  DateTime   @default(now())
 }

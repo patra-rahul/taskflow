@@ -158,3 +158,164 @@ export async function login(req, res) {
     accessToken: accessToken,
   });
 }
+
+export async function refresh(req, res) {
+  const refreshToken = req.cookies.refreshToken;
+
+  if (!refreshToken) {
+    return res.status(409).json({
+      msg: "Refresh Token not found",
+    });
+  }
+
+  const decodeRefreshToken = jwt.verify(refreshToken, config.JWT_SECRET);
+
+  const refreshTokenHash = crypto
+    .createHash("sha256")
+    .update(refreshToken)
+    .digest("hex");
+
+  const session = await prisma.session.findFirst({
+    where: {
+      refreshTokenHash,
+      revoked: false,
+    },
+  });
+
+  if (!session) {
+    return res.status(400).json({
+      msg: "Invalid refresh token",
+    });
+  }
+
+  const accessToken = jwt.sign(
+    {
+      id: decodeRefreshToken.id,
+    },
+    config.JWT_SECRET,
+    {
+      expiresIn: "15m",
+    },
+  );
+
+  const newRefreshToken = jwt.sign(
+    {
+      id: decodeRefreshToken.id,
+    },
+    config.JWT_SECRET,
+    {
+      expiresIn: "7d",
+    },
+  );
+
+  const newRefreshTokenHash = crypto
+    .createHash("sha256")
+    .update(newRefreshToken)
+    .digest("hex");
+
+  await prisma.session.update({
+    where: {
+      id: session.id,
+    },
+    data: {
+      refreshTokenHash: newRefreshTokenHash,
+    },
+  });
+
+  res.cookie("refreshToken", newRefreshToken, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "strict",
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+
+  res.status(200).json({
+    msg: "Access Token refreshed successfully",
+    accessToken: accessToken,
+  });
+}
+
+export async function logout(req, res) {
+  const refreshToken = req.cookies.refreshToken;
+  if (!refreshToken) {
+    return res.status(400).json({
+      msg: "Refresh token not found",
+    });
+  }
+
+  const refreshTokenHash = crypto
+    .createHash("sha256")
+    .update(refreshToken)
+    .digest("hex");
+
+  const session = await prisma.session.findFirst({
+    where: {
+      refreshTokenHash,
+      revoked: false,
+    },
+  });
+
+  if (!session) {
+    return res.status(400).json({
+      msg: "Session not found",
+    });
+  }
+
+  await prisma.session.update({
+    where: {
+      id: session.id,
+      refreshTokenHash,
+      revoked: false,
+    },
+    data: {
+      revoked: true,
+    },
+  });
+
+  res.clearCookie("refreshToken");
+  res.status(200).json({
+    msg: "Logged out successfully",
+  });
+}
+
+/**
+ * MIDDLEWARES --------------->
+ */
+
+export async function authenticate(req, res, next) {
+  try {
+    const accessToken = req.headers.authorization?.split(" ")[1];
+    if (!accessToken) {
+      return res.status(401).json({
+        message: "You're unauthorized to create a todo item",
+      });
+    }
+    const decodeAccessToken = jwt.verify(accessToken, config.JWT_SECRET);
+    const session = await prisma.session.findFirst({
+      where: {
+        id: decodeAccessToken.sessionId,
+        userId: decodeAccessToken.id,
+      },
+    });
+
+    if (!session) {
+      return res.status(401).json({
+        msg: "Session not found - please login again",
+      });
+    }
+
+    if (session.revoked === true) {
+      return res.status(401).json({
+        msg: "You're logged out and unauthorized to create a todo item",
+      });
+    }
+
+    req.user = decodeAccessToken;
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      msg: "Access Token expired or invalid",
+      error: error,
+    });
+  }
+}
