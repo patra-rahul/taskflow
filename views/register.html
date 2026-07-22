@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>Register as User</h1>
-    <form action="/api/auth/register" method="post">
+    <form action="/api/auth/register" method="post" id="registerForm">
 
         <label for="username">Username</label>
         <input type="text" name="username" id="username" required>
@@ -24,11 +24,11 @@
         <label for="password">Password</label>
         <input type="password" name="password" id="password" required>
 
-        <button type="submit" id="registerBtn">Register</button>
+        <button type="submit">Register</button>
 
         <p>Already have an account? <a href="/login">Login</a></p>
     </form>
 
-    <script src="../public/js/register.js"></script>
+    <script src="/js/register.js"></script>
 </body>
 </html>

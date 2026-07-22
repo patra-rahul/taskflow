@@ -79,11 +79,13 @@ export async function register(req, res) {
       expiresIn: "15m",
     },
   );
-  return res.status(200).json({
-    message: "User Registered Successfully",
-    user: registerUser,
-    accessToken: accessToken,
-  });
+  // return res.status(200).json({
+  //   message: "User Registered Successfully",
+  //   user: registerUser,
+  //   accessToken: accessToken,
+  // });
+
+  res.redirect('/dashboard');
 }
 
 export async function login(req, res) {
@@ -151,12 +153,14 @@ export async function login(req, res) {
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 
-  res.status(200).json({
-    message: "User logged in successfully",
-    username: user.username,
-    email: user.email,
-    accessToken: accessToken,
-  });
+  // res.status(200).json({
+  //   message: "User logged in successfully",
+  //   username: user.username,
+  //   email: user.email,
+  //   accessToken: accessToken,
+  // });
+
+  res.redirect('/dashboard');
 }
 
 export async function refresh(req, res) {

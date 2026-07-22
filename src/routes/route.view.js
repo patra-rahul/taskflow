@@ -15,7 +15,12 @@ viewRouter.get("/login", (req, res) => {
   res.sendFile(path.join(__dirname, "../../views/login.html"));
 });
 
-viewRouter.get("/todo", (req, res)=>{
-    res.sendFile(path.join(__dirname, "../../views/todo.html"));
-})
+viewRouter.get("/create", (req, res) => {
+  res.sendFile(path.join(__dirname, "../../views/create.html"));
+});
+
+viewRouter.get("/dashboard", (req, res) => {
+  res.sendFile(path.join(__dirname, "../../views/dashboard.html"));
+});
+
 export default viewRouter;
