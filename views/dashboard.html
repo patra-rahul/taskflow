@@ -4,11 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard</title>
+    <style>
+      table,
+      th,
+      td {
+        border: 1px solid black;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: left;
+      }
+    </style>
   </head>
   <body>
-    <h1>Welcome to the todo app</h1>
-    <button id="createBtn">+ Create</button>
-    <button id="logoutBtn">Logout</button>
+    <div>
+      <h1>Welcome to the todo app</h1>
+      <button id="createBtn">+ Create</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <table style="border: solid black 1 px">
+      <thead>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Created At</th>
+        <th>Updated At</th>
+      </thead>
+      <tbody id="todoItem">
+      </tbody>
+    </table>
+
     <script src="/js/dashboard.js"></script>
   </body>
 </html>

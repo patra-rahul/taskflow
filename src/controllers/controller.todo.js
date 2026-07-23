@@ -17,10 +17,7 @@ export async function createTodo(req, res) {
   const todoItemExists = await prisma.todo.findFirst({
     where: {
       userId,
-      AND: [
-        {title},
-        {description}
-      ]
+      AND: [{ title }, { description }],
     },
   });
 
@@ -44,9 +41,31 @@ export async function createTodo(req, res) {
   //   item: todoItem,
   // });
 
-  res.redirect('/dashboard');
+  res.redirect("/dashboard");
 }
 
-export async function dashboard(req, res){
-  // logic here.....
+export async function dashboard(req, res) {
+  try {
+    const userAccessToken = req.cookies.accessToken;
+    const decodeUserAccessToken = jwt.verify(
+      userAccessToken,
+      config.JWT_SECRET,
+    );
+
+    const userId = decodeUserAccessToken.id;
+    let queryObject = {};
+    if (userId) {
+      queryObject.userId = Number(userId);
+    }
+    const allTodoItems = await prisma.todo.findMany({
+      where: queryObject,
+    });
+
+    if (!allTodoItems) {
+      return res.status(404);
+    }
+    return res.status(200).json(allTodoItems);
+  } catch (error){
+    console.log("Couldn't access the Access Token", error.message)
+  }
 }

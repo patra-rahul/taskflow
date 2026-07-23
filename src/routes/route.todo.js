@@ -12,4 +12,9 @@ todoRouter.post(
   todoController.createTodo
 );
 
+
+/**
+ * GET /api/todo/dashboard
+ */
+todoRouter.get('/dashboard', authController.authenticate, todoController.dashboard)
 export default todoRouter;
