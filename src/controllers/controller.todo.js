@@ -4,7 +4,7 @@ import cookie from "cookie-parser";
 import config from "../config/config.js";
 import { refresh } from "./controller.auth.js";
 
-export async function createTodo(req, res, next) {
+export async function createTodo(req, res) {
   const { title, description, status } = req.body;
   const userId = req.user.id;
 
@@ -39,10 +39,14 @@ export async function createTodo(req, res, next) {
     },
   });
 
-  return res.status(200).json({
-    message: "Todo item created successfully",
-    item: todoItem,
-  });
+  // return res.status(200).json({
+  //   message: "Todo item created successfully",
+  //   item: todoItem,
+  // });
 
-  next();
+  res.redirect('/dashboard');
+}
+
+export async function dashboard(req, res){
+  // logic here.....
 }

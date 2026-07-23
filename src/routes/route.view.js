@@ -1,6 +1,7 @@
 import { Router } from "express";
 import path from "path";
 import { fileURLToPath } from "url";
+import { authenticate } from "../controllers/controller.auth.js";
 
 const viewRouter = Router();
 
@@ -15,11 +16,11 @@ viewRouter.get("/login", (req, res) => {
   res.sendFile(path.join(__dirname, "../../views/login.html"));
 });
 
-viewRouter.get("/create", (req, res) => {
+viewRouter.get("/create", authenticate, (req, res) => {
   res.sendFile(path.join(__dirname, "../../views/create.html"));
 });
 
-viewRouter.get("/dashboard", (req, res) => {
+viewRouter.get("/dashboard", authenticate, (req, res) => {
   res.sendFile(path.join(__dirname, "../../views/dashboard.html"));
 });
 

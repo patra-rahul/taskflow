@@ -85,7 +85,7 @@ export async function register(req, res) {
   //   accessToken: accessToken,
   // });
 
-  res.redirect('/dashboard');
+  res.redirect("/dashboard");
 }
 
 export async function login(req, res) {
@@ -146,11 +146,18 @@ export async function login(req, res) {
     },
   );
 
+  res.cookie("accessToken", accessToken, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "strict",
+    maxAge: 15 * 60 * 1000, // 15m
+  });
+
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: true,
     sameSite: "strict",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
+    maxAge: 7 * 24 * 60 * 60 * 1000, //7d
   });
 
   // res.status(200).json({
@@ -160,7 +167,7 @@ export async function login(req, res) {
   //   accessToken: accessToken,
   // });
 
-  res.redirect('/dashboard');
+  res.redirect("/dashboard");
 }
 
 export async function refresh(req, res) {
@@ -241,9 +248,10 @@ export async function refresh(req, res) {
 
 export async function logout(req, res) {
   const refreshToken = req.cookies.refreshToken;
-  if (!refreshToken) {
+  const accessToken = req.cookies.accessToken;
+  if (!refreshToken || !accessToken) {
     return res.status(400).json({
-      msg: "Refresh token not found",
+      msg: "Refresh token or Access Token not found",
     });
   }
 
@@ -276,6 +284,7 @@ export async function logout(req, res) {
     },
   });
 
+  res.clearCookie("accessToken");
   res.clearCookie("refreshToken");
   res.status(200).json({
     msg: "Logged out successfully",
@@ -288,13 +297,14 @@ export async function logout(req, res) {
 
 export async function authenticate(req, res, next) {
   try {
-    const accessToken = req.headers.authorization?.split(" ")[1];
+    const accessToken = req.cookies.accessToken;
     if (!accessToken) {
       return res.status(401).json({
-        message: "You're unauthorized to create a todo item",
+        message: "You're unauthorized to do that",
       });
     }
     const decodeAccessToken = jwt.verify(accessToken, config.JWT_SECRET);
+
     const session = await prisma.session.findFirst({
       where: {
         id: decodeAccessToken.sessionId,

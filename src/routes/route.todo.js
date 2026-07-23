@@ -9,8 +9,7 @@ import * as authController from "../controllers/controller.auth.js";
 todoRouter.post(
   "/create",
   authController.authenticate,
-  todoController.createTodo,
-  authController.refresh
+  todoController.createTodo
 );
 
 export default todoRouter;
