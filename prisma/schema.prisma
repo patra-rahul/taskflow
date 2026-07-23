@@ -43,4 +43,5 @@ model Todo {
   description String
   status      TaskStatus @default(TODO)
   created_at  DateTime   @default(now())
+  updated_at  DateTime   @default(now())
 }

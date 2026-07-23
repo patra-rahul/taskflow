@@ -8,7 +8,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
     console.log({ Success: data });
     window.location.href = "/register";
   });
-});
+}); //logout
 
 document.getElementById("createBtn").addEventListener("click", () => {
   fetch("/api/todo/create", {
@@ -19,7 +19,7 @@ document.getElementById("createBtn").addEventListener("click", () => {
   }).then(() => {
     window.location.href = "/create";
   });
-});
+}); // create todo
 
 async function displayTodoItems() {
   try {
@@ -33,7 +33,6 @@ async function displayTodoItems() {
     for (let i = 0; i < todoItems.length; i++) {
       const currentTodo = todoItems[i];
       const newRow = document.createElement("tr");
-
       // 3. Define the exact order of properties you want as columns
       const columnKeys = [
         "title",
@@ -41,20 +40,22 @@ async function displayTodoItems() {
         "status",
         "created_at",
         "updated_at",
-        "update",
-        "delete"
+        "edit",
+        "delete",
       ];
 
       for (let j = 0; j < columnKeys.length; j++) {
         const key = columnKeys[j];
-        if(key == "update"){
-          const updateBtn = document.createElement("button");
-          updateBtn.textContent = "UPDATE"
-          newRow.appendChild(updateBtn);
+        if (key == "edit") {
+          const editBtn = document.createElement("a");
+          editBtn.textContent = "EDIT";
+          editBtn.href = `/api/todo/edit/${currentTodo.id}`;
+          newRow.appendChild(editBtn);
         }
-        if(key == "delete"){
-          const deleteBtn = document.createElement("button");
-          deleteBtn.textContent = "DELETE"
+        if (key == "delete") {
+          const deleteBtn = document.createElement("a");
+          deleteBtn.textContent = "DELETE";
+          deleteBtn.href = `/api/todo/delete/${currentTodo.id}`;
           newRow.appendChild(deleteBtn);
         }
         const newCell = document.createElement("td");
@@ -67,5 +68,4 @@ async function displayTodoItems() {
     console.log("Unable to fetch all todo items", error.message);
   }
 }
-
-displayTodoItems();
+displayTodoItems(); //display all todo items

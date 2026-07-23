@@ -17,4 +17,6 @@ app.use("/api/auth", authRouter);
 app.use("/api/todo", todoRouter);
 app.use("/", viewRouter);
 
+app.set("view engine", "ejs")
+
 export default app;
