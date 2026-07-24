@@ -4,9 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon server.js",
-    "start": "node server.js",
-    "postinstall": "prisma generate"
+    "dev": "nodemon server.js"
   },
   "keywords": [],
   "author": "",
