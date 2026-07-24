@@ -46,20 +46,32 @@ async function displayTodoItems() {
 
       for (let j = 0; j < columnKeys.length; j++) {
         const key = columnKeys[j];
+        const newCell = document.createElement("td");
+
         if (key == "edit") {
           const editBtn = document.createElement("a");
           editBtn.textContent = "EDIT";
           editBtn.href = `/api/todo/edit/${currentTodo.id}`;
-          newRow.appendChild(editBtn);
-        }
-        if (key == "delete") {
+          editBtn.className = "table-action";
+          newCell.appendChild(editBtn);
+        } else if (key == "delete") {
           const deleteBtn = document.createElement("a");
           deleteBtn.textContent = "DELETE";
           deleteBtn.href = `/api/todo/delete/${currentTodo.id}`;
-          newRow.appendChild(deleteBtn);
+          deleteBtn.className = "table-action delete";
+          newCell.appendChild(deleteBtn);
+        } else {
+          const value = currentTodo[key] || "";
+          if (key === "status") {
+            const statusBadge = document.createElement("span");
+            statusBadge.className = `status-pill ${String(value).toLowerCase()}`;
+            statusBadge.textContent = value;
+            newCell.appendChild(statusBadge);
+          } else {
+            newCell.textContent = value;
+          }
         }
-        const newCell = document.createElement("td");
-        newCell.textContent = currentTodo[key] || "";
+
         newRow.appendChild(newCell);
       }
       tableBody.appendChild(newRow);

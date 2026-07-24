@@ -1,34 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register</title>
-</head>
-<body>
-    <h1>Register as User</h1>
-    <form action="/api/auth/register" method="post" id="registerForm">
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="page-shell">
+      <nav class="top-nav">
+        <a class="brand" href="/register">TaskFlow</a>
+        <div class="nav-actions">
+          <a class="nav-link" href="/create">Create</a>
+          <a class="nav-link" href="/register" id="logoutBtn">Logout</a>
+        </div>
+      </nav>
 
-        <label for="username">Username</label>
-        <input type="text" name="username" id="username" required>
+      <main class="hero-grid">
+        <section class="hero-panel">
+          <p class="eyebrow">SaaS • Productivity</p>
+          <h1>Turn your plans into momentum.</h1>
+          <p class="hero-text">
+            TaskFlow is the polished todo platform for teams and solo builders
+            who want calm, beautiful task management that feels as good as it
+            performs.
+          </p>
+          <div class="feature-grid">
+            <span class="feature-pill">Fast onboarding</span>
+            <span class="feature-pill">Beautiful dashboards</span>
+            <span class="feature-pill">Secure sessions</span>
+          </div>
+        </section>
 
-        <label for="firstName">First Name</label>
-        <input type="text" name="first_name" id="firstName" required>
+        <section class="form-card">
+          <h2>Create your account</h2>
+          <form action="/api/auth/register" method="post" id="registerForm">
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" required />
 
-        <label for="lastName">Last name</label>
-        <input type="text" name="last_name" id="lastName" required>
+            <label for="firstName">First Name</label>
+            <input type="text" name="first_name" id="firstName" required />
 
-        <label for="email">Email</label>
-        <input type="email" name="email" id="email" required>
+            <label for="lastName">Last name</label>
+            <input type="text" name="last_name" id="lastName" required />
 
-        <label for="password">Password</label>
-        <input type="password" name="password" id="password" required>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required />
 
-        <button type="submit">Register</button>
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required />
 
-        <p>Already have an account? <a href="/login">Login</a></p>
-    </form>
+            <button class="btn btn-primary" type="submit">Register</button>
+
+            <p class="form-link">
+              Already have an account? <a href="/login">Login</a>
+            </p>
+          </form>
+        </section>
+      </main>
+    </div>
 
     <script src="/js/register.js"></script>
-</body>
+  </body>
 </html>

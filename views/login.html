@@ -1,26 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login</title>
-</head>
-<body>
-    <h1>Login as User</h1>
-    <form action="/api/auth/login" method="post">
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="page-shell">
+      <nav class="top-nav">
+        <a class="brand" href="/register">TaskFlow</a>
+        <div class="nav-actions">
+          <a class="nav-link" href="/create">Create</a>
+          <a class="nav-link" href="/register" id="logoutBtn">Logout</a>
+        </div>
+      </nav>
 
-        <label for="username">Username (Optional)</label>
-        <input type="text" name="username" id="username">
+      <main class="hero-grid">
+        <section class="hero-panel">
+          <p class="eyebrow">Welcome back</p>
+          <h1>Pick up where your priorities left off.</h1>
+          <p class="hero-text">
+            Login to revisit your tasks, track progress, and keep every deadline
+            in view.
+          </p>
+        </section>
 
-        <label for="email">Email</label>
-        <input type="email" name="email" id="email" required>
+        <section class="form-card">
+          <h2>Login</h2>
+          <form action="/api/auth/login" method="post">
+            <label for="username">Username (Optional)</label>
+            <input type="text" name="username" id="username" />
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required />
 
-        <button type="submit">Login</button>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required />
 
-        <p>Don't have an account? <a href="/register">Register</a></p>
-    </form>
-</body>
+            <button class="btn btn-primary" type="submit">Login</button>
+
+            <p class="form-link">
+              Don't have an account? <a href="/register">Register</a>
+            </p>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
 </html>
